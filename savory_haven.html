@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Haven - Fine Dining Experience</title>
+    <meta name="description" content="Experience authentic flavors crafted with love at Savory Haven.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="savory_haven.css">
+  
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="logo">Savory Haven</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">Savory Haven</div>
+        <nav class="nav">
+            <a onclick="showHome()">Home</a>
+            <a onclick="showMenu()">Menu</a>
+            <a onclick="showGame()">Play</a>
+            <a onclick="scrollToContact()">Contact</a>
+        </nav>
+        <div class="header-buttons">
+            <button class="btn btn-secondary" onclick="toggleOrders()">
+                <i class="ph ph-clock"></i> <span class="btn-text">Orders</span>
+                <span class="badge-count" id="ordersCount" style="display: none;">0</span>
+            </button>
+            <button class="btn btn-primary" onclick="toggleCart()">
+                <i class="ph ph-shopping-cart"></i> <span class="btn-text">Cart</span>
+                <span class="badge-count" id="cartCount" style="display: none;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <main class="home-page" id="homePage">
+        <!-- Hero Section -->
+        <section class="hero animate-fade-in">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+                alt="Fine dining restaurant">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Experience <span>Authentic Flavors</span> Crafted with Love</h1>
+                <p>Discover our carefully curated menu featuring the finest ingredients and traditional recipes passed
+                    down through generations.</p>
+            </div>
+        </section>
+
+        <!-- Menu CTA Section -->
+        <section class="menu-cta animate-fade-in">
+            <div class="menu-cta-bg"></div>
+            <div class="menu-cta-content">
+                <h2>Explore Our Menu</h2>
+                <p>Discover our chef's finest creations, from appetizers to desserts. Fresh ingredients, authentic
+                    flavors, crafted with love.</p>
+                <button class="btn btn-primary btn-lg" onclick="showMenu()">
+                    <i class="ph ph-fork-knife"></i> View Menu & Order
+                </button>
+            </div>
+        </section>
+
+
+
+        <div class="spline">
+            
+            <spline-viewer url="https://prod.spline.design/NiatNnutuaohQlA2/scene.splinecode"></spline-viewer>
+        </div>
+        <div class="ai"><h2>Soon introducing our new AI Assistant</h2></div>
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <h2>Visit Us</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3><i class="ph ph-map-pin"></i> Location</h3>
+                    <p>Air University<br>Islamabad</p>
+                </div>
+                <div class="contact-item">
+                    <h3><i class="ph ph-clock"></i> Hours</h3>
+                    <p>Mon-Thur: 12pm - 10pm<br>Fri: 3pm - 11am<br>Sat-Sun: 12pm - 12am</p>
+                </div>
+                <div class="contact-item">
+                    <h3><i class="ph ph-phone"></i> Contact</h3>
+                    <p>+92-300 1234567<br>2500000@students.au.edu.pk</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="logo">Savory Haven</div>
+            <p>© 2025 All rights reserved. Made with <i class="ph-fill ph-heart" style="color: #ef4444;"></i></p>
+        </footer>
+    </main>
+
+    <!-- Menu Page -->
+    <main class="menu-page" id="menuPage">
+        <div class="menu-container">
+            <!-- Back Button -->
+            <button class="btn btn-ghost" onclick="showHome()" style="margin-bottom: 1rem;">
+                <i class="ph ph-arrow-left"></i> Back to Home
+            </button>
+
+            <!-- Menu Hero -->
+            <div class="menu-hero animate-fade-in">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80" alt="Our Menu">
+                <div class="menu-hero-overlay">
+                    <div>
+                        <h2>Explore Our Menu</h2>
+                        <p>Fresh ingredients, authentic flavors</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs" id="categoryTabs"></div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </main>
+
+    <!-- Game Page -->
+    <main class="game-page" id="gamePage">
+        <div class="menu-container">
+            <!-- Back Button -->
+            <button class="btn btn-ghost" onclick="showHome()" style="margin-bottom: 1rem;">
+                <i class="ph ph-arrow-left"></i> Back to Home
+            </button>
+
+            <section class="game-section" id="game-section" style="padding-top: 0; background: transparent;">
+                <h2 class="display-font"><i class="ph ph-game-controller"></i> Play While You Wait</h2>
+                <p style="margin-bottom: 2rem; color: var(--text-muted); text-align: center;">Enjoy a game of Tic Tac Toe while your food is being prepared!</p>
+                <div class="game-card">
+                    <div class="game-status" id="game-status">Player X's turn</div>
+                    <div class="scoreboard">
+                        <div><span class="x-score">X</span>
+                            <p id="x-wins">0 wins</p>
+                        </div>
+                        <div><span class="draws">Draws</span>
+                            <p id="draws">0</p>
+                        </div>
+                        <div><span class="o-score">O</span>
+                            <p id="o-wins">0 wins</p>
+                        </div>
+                    </div>
+                    <div class="game-board" id="game-board"></div>
+                    <div class="game-controls">
+                        <button class="btn btn-outline" onclick="resetGame()"><i class="ph ph-arrows-clockwise"></i> New Game</button>
+                        <button class="btn btn-ghost" onclick="resetScores()">Reset Scores</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllSidebars()"></div>
+
+    <!-- Cart Sidebar -->
+    <aside class="sidebar" id="cartSidebar">
+        <div class="sidebar-header">
+            <h2>Your Cart</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="sidebar-content" id="cartItems"></div>
+        <div class="sidebar-footer" id="cartFooter"></div>
+    </aside>
+
+    <!-- Orders Sidebar -->
+    <aside class="sidebar" id="ordersSidebar">
+        <div class="sidebar-header">
+            <h2>Your Orders</h2>
+            <button class="close-btn" onclick="toggleOrders()">✕</button>
+        </div>
+        <div class="sidebar-content" id="ordersContent"></div>
+    </aside>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="savory_haven.js"></script>
+</body>
+
+</html>
